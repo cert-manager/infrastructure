@@ -41,6 +41,11 @@ module "release-nightly-bucket" {
 
   bucket_expire_after_days = 14
 
+  # cmrel staged and cmrel publish read the staged release from the ProwJob pod
+  # before publish submits its Cloud Build job.
+  bucket_viewers = [
+    google_service_account.release-stager.member,
+  ]
   bucket_writers = [
     google_service_account.cert-manager-release-gcb.member,
   ]
